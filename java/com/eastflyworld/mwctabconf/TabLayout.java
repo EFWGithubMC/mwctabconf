@@ -22,15 +22,13 @@ public final class TabLayout {
 
         public boolean enabled = true;
 
-        public int manualX = 56;
+        public int posX = 56;
 
-        public int manualY = -28;
+        public int posY = -28;
 
-        public int extraX = 0;
-
-        public int extraY = 0;
-
-        public boolean moveSelectedTab = false;
+//        public int extraX = 0;
+//
+//        public int extraY = 0;
 
         public boolean debugLog = false;
     }
@@ -71,16 +69,13 @@ public final class TabLayout {
             return 0;
         }
 
-        int anchorX;
-        int anchorY;
-
-        anchorX = guiLeft + cfg.manualX + cfg.extraX;
-        anchorY = guiTop + cfg.manualY + cfg.extraY;
+        int anchorX = guiLeft + cfg.posX; // + cfg.extraX;
+        int anchorY = guiTop + cfg.posY; // + cfg.extraY;
 
         int moved = 0;
         for (GuiButton tab : mwcTabs) {
-            if (!cfg.moveSelectedTab && !tab.enabled) {
-                continue; // the selected ("you are here") tab keeps the vanilla tab slot at guiLeft
+            if (!tab.enabled) {
+                continue;
             }
             tab.x = anchorX + moved * TAB_WIDTH;
             tab.y = anchorY;
